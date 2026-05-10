@@ -1,14 +1,17 @@
 <?php
-session_start();
-$con=mysqli_connect("localhost","root","","myhmsdb");
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once 'config.php';
 if(isset($_POST['patsub'])){
 	$email=$_POST['email'];
 	$password=$_POST['password2'];
-	$query="select * from patreg where email='$email' and password='$password';";
+	$query="select * from patreg where email='$email' LIMIT 1;";
 	$result=mysqli_query($con,$query);
-	if(mysqli_num_rows($result)==1)
+	if(mysqli_num_rows($result) >= 1)
 	{
-		while($row=mysqli_fetch_array($result,MYSQLI_ASSOC)){
+		$row=mysqli_fetch_array($result,MYSQLI_ASSOC);
+		if(password_verify($password, $row['password'])){
       $_SESSION['pid'] = $row['pid'];
       $_SESSION['username'] = $row['fname']." ".$row['lname'];
       $_SESSION['fname'] = $row['fname'];
@@ -16,13 +19,15 @@ if(isset($_POST['patsub'])){
       $_SESSION['gender'] = $row['gender'];
       $_SESSION['contact'] = $row['contact'];
       $_SESSION['email'] = $row['email'];
-    }
 		header("Location:admin-panel.php");
+    } else {
+    echo("<script>alert('Invalid Username or Password. Try Again!');
+          window.location.href = 'index1.php';</script>");
+    }
 	}
   else {
     echo("<script>alert('Invalid Username or Password. Try Again!');
           window.location.href = 'index1.php';</script>");
-    // header("Location:error.php");
   }
 		
 }
@@ -58,7 +63,8 @@ if(isset($_POST['doc_sub']))
   $dpassword=$_POST['dpassword'];
   $demail=$_POST['demail'];
   $docFees=$_POST['docFees'];
-	$query="insert into doctb(username,password,email,docFees)values('$doctor','$dpassword','$demail','$docFees')";
+  $hashed_dpassword = password_hash($dpassword, PASSWORD_DEFAULT);
+	$query="insert into doctb(username,password,email,docFees)values('$doctor','$hashed_dpassword','$demail','$docFees')";
 	$result=mysqli_query($con,$query);
 	if($result)
 		header("Location:adddoc.php");
@@ -75,7 +81,7 @@ function display_admin_panel(){
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
       <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
-  <a class="navbar-brand" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Global Hospital</a>
+  <a class="navbar-brand" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Inspireit IT Solutions HMS</a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>

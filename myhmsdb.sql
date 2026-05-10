@@ -30,7 +30,7 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `admintb` (
   `username` varchar(50) NOT NULL,
-  `password` varchar(30) NOT NULL
+  `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -38,7 +38,7 @@ CREATE TABLE `admintb` (
 --
 
 INSERT INTO `admintb` (`username`, `password`) VALUES
-('admin', 'admin123');
+('admin', '$2a$10$Kkjwrmp2.S/HsmH/Iup8ZeKwF/.hndPHppMewWseb8upLXurTZlsq');
 
 -- --------------------------------------------------------
 
@@ -116,7 +116,7 @@ INSERT INTO `contact` (`name`, `email`, `contact`, `message`) VALUES
 
 CREATE TABLE `doctb` (
   `username` varchar(50) NOT NULL,
-  `password` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
   `email` varchar(50) NOT NULL,
   `spec` varchar(50) NOT NULL,
   `docFees` int(10) NOT NULL
@@ -127,14 +127,14 @@ CREATE TABLE `doctb` (
 --
 
 INSERT INTO `doctb` (`username`, `password`, `email`, `spec`, `docFees`) VALUES
-('ashok', 'ashok123', 'ashok@gmail.com', 'General', 500),
-('arun', 'arun123', 'arun@gmail.com', 'Cardiologist', 600),
-('Dinesh', 'dinesh123', 'dinesh@gmail.com', 'General', 700),
-('Ganesh', 'ganesh123', 'ganesh@gmail.com', 'Pediatrician', 550),
-('Kumar', 'kumar123', 'kumar@gmail.com', 'Pediatrician', 800),
-('Amit', 'amit123', 'amit@gmail.com', 'Cardiologist', 1000),
-('Abbis', 'abbis123', 'abbis@gmail.com', 'Neurologist', 1500),
-('Tiwary', 'tiwary123', 'tiwary@gmail.com', 'Pediatrician', 450);
+('ashok', '$2a$10$USLe5FZdVkbYo8KsHVKFAuDScCGJ9Nz8uBHKfm4ARjX7H4puArRI6', 'ashok@gmail.com', 'General', 500),
+('arun', '$2a$10$NUHq3y0qhAMaq8YCYgzvauQrKsnSQKUa7xnvJULjpEW0c1czwOgju', 'arun@gmail.com', 'Cardiologist', 600),
+('Dinesh', '$2a$10$2vuafhTujdhqS9bJz6oYceJAZ0nqR3tEn.NIgYNQq.HAudZILAgmS', 'dinesh@gmail.com', 'General', 700),
+('Ganesh', '$2a$10$HOmWJj.jHw1ZuvrKlaod.uG8ZhWjeNkOPaEnANjllnxBpUntzf.qu', 'ganesh@gmail.com', 'Pediatrician', 550),
+('Kumar', '$2a$10$/jcO1EbLWkXSfLhCnjNygu7F/7Bj0eHwfrH/QQKhRuavEwAFhCvf2', 'kumar@gmail.com', 'Pediatrician', 800),
+('Amit', '$2a$10$cUXL3Fi0wUAiuaXMdL.POOK6Eagx4GJIzabpXutlf7h0aErsCd7cG', 'amit@gmail.com', 'Cardiologist', 1000),
+('Abbis', '$2a$10$NKJXYzASPGGqM1osiSsdA.avGCQRg1JGwV.XmfEqFNJwXDl.wzZZ.', 'abbis@gmail.com', 'Neurologist', 1500),
+('Tiwary', '$2a$10$trQz69V0bGara8DkBLs38ub96/Rw9pQkXDhSQ1YbJqoms8oO13SNm', 'tiwary@gmail.com', 'Pediatrician', 450);
 
 -- --------------------------------------------------------
 
@@ -149,8 +149,8 @@ CREATE TABLE `patreg` (
   `gender` varchar(10) NOT NULL,
   `email` varchar(30) NOT NULL,
   `contact` varchar(10) NOT NULL,
-  `password` varchar(30) NOT NULL,
-  `cpassword` varchar(30) NOT NULL
+  `password` varchar(255) NOT NULL,
+  `cpassword` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
@@ -158,17 +158,17 @@ CREATE TABLE `patreg` (
 --
 
 INSERT INTO `patreg` (`pid`, `fname`, `lname`, `gender`, `email`, `contact`, `password`, `cpassword`) VALUES
-(1, 'Ram', 'Kumar', 'Male', 'ram@gmail.com', '9876543210', 'ram123', 'ram123'),
-(2, 'Alia', 'Bhatt', 'Female', 'alia@gmail.com', '8976897689', 'alia123', 'alia123'),
-(3, 'Shahrukh', 'khan', 'Male', 'shahrukh@gmail.com', '8976898463', 'shahrukh123', 'shahrukh123'),
-(4, 'Kishan', 'Lal', 'Male', 'kishansmart0@gmail.com', '8838489464', 'kishan123', 'kishan123'),
-(5, 'Gautam', 'Shankararam', 'Male', 'gautam@gmail.com', '9070897653', 'gautam123', 'gautam123'),
-(6, 'Sushant', 'Singh', 'Male', 'sushant@gmail.com', '9059986865', 'sushant123', 'sushant123'),
-(7, 'Nancy', 'Deborah', 'Female', 'nancy@gmail.com', '9128972454', 'nancy123', 'nancy123'),
-(8, 'Kenny', 'Sebastian', 'Male', 'kenny@gmail.com', '9809879868', 'kenny123', 'kenny123'),
-(9, 'William', 'Blake', 'Male', 'william@gmail.com', '8683619153', 'william123', 'william123'),
-(10, 'Peter', 'Norvig', 'Male', 'peter@gmail.com', '9609362815', 'peter123', 'peter123'),
-(11, 'Shraddha', 'Kapoor', 'Female', 'shraddha@gmail.com', '9768946252', 'shraddha123', 'shraddha123');
+(1, 'Ram', 'Kumar', 'Male', 'ram@gmail.com', '9876543210', '$2a$10$B.LnG2uPUOucsXEHAWsTA.zldircIC0V.SWA3r3JV0BXA3/whMn7y', '$2a$10$B.LnG2uPUOucsXEHAWsTA.zldircIC0V.SWA3r3JV0BXA3/whMn7y'),
+(2, 'Alia', 'Bhatt', 'Female', 'alia@gmail.com', '8976897689', '$2a$10$9VNnn0Z.Zi8vnuw48m9H/.ANcbaeIvTFJUyQjUlJLZTkJps/HG.3q', '$2a$10$9VNnn0Z.Zi8vnuw48m9H/.ANcbaeIvTFJUyQjUlJLZTkJps/HG.3q'),
+(3, 'Shahrukh', 'khan', 'Male', 'shahrukh@gmail.com', '8976898463', '$2a$10$w1IerpkXXD9/ZfzUsxbGaOzq7xwMeTr5oD8TiQvvmiwfk1TXwnIyK', '$2a$10$w1IerpkXXD9/ZfzUsxbGaOzq7xwMeTr5oD8TiQvvmiwfk1TXwnIyK'),
+(4, 'Kishan', 'Lal', 'Male', 'kishansmart0@gmail.com', '8838489464', '$2a$10$JqoPNrZlcfYfoZvH7dfHDeWKZ1aA9kNyLF5qKXmj0fDZ3in5pBXh2', '$2a$10$JqoPNrZlcfYfoZvH7dfHDeWKZ1aA9kNyLF5qKXmj0fDZ3in5pBXh2'),
+(5, 'Gautam', 'Shankararam', 'Male', 'gautam@gmail.com', '9070897653', '$2a$10$Ro8Bwd9X7GzdVIA4eUT3juzsqL4OZCtPgzidJDtWbcn0nDWzwzhUG', '$2a$10$Ro8Bwd9X7GzdVIA4eUT3juzsqL4OZCtPgzidJDtWbcn0nDWzwzhUG'),
+(6, 'Sushant', 'Singh', 'Male', 'sushant@gmail.com', '9059986865', '$2a$10$k2UsHZEkWriFUFkAy1JGTe8LJOgvuJVqGoQoGMe5JankzAlWEEut.', '$2a$10$k2UsHZEkWriFUFkAy1JGTe8LJOgvuJVqGoQoGMe5JankzAlWEEut.'),
+(7, 'Nancy', 'Deborah', 'Female', 'nancy@gmail.com', '9128972454', '$2a$10$UaoveirwVf50n7RT36EuSuLySHhidmxtAZWK4FasMjX7nNks82iXa', '$2a$10$UaoveirwVf50n7RT36EuSuLySHhidmxtAZWK4FasMjX7nNks82iXa'),
+(8, 'Kenny', 'Sebastian', 'Male', 'kenny@gmail.com', '9809879868', '$2a$10$VNc.qvob1tv3Cml9ZrVx2.QsBpm7DmKnWm9CvQM10r6sl87WX0XA2', '$2a$10$VNc.qvob1tv3Cml9ZrVx2.QsBpm7DmKnWm9CvQM10r6sl87WX0XA2'),
+(9, 'William', 'Blake', 'Male', 'william@gmail.com', '8683619153', '$2a$10$h7/6AQXpm2wD1SPS.ZtJW.M4Q74zB2SIYqx6I/DXu1BMaPxl11M0G', '$2a$10$h7/6AQXpm2wD1SPS.ZtJW.M4Q74zB2SIYqx6I/DXu1BMaPxl11M0G'),
+(10, 'Peter', 'Norvig', 'Male', 'peter@gmail.com', '9609362815', '$2a$10$gbFbrCPmrL2K8jKmzTRdzeFHad03JjNfeAzlSxQ.gCTgtionlSX1a', '$2a$10$gbFbrCPmrL2K8jKmzTRdzeFHad03JjNfeAzlSxQ.gCTgtionlSX1a'),
+(11, 'Shraddha', 'Kapoor', 'Female', 'shraddha@gmail.com', '9768946252', '$2a$10$8OkW1fPfhfn838OjW5b0EewRAyZ/qqupjUpkSj1YFdxAZ0ZPnaEMu', '$2a$10$8OkW1fPfhfn838OjW5b0EewRAyZ/qqupjUpkSj1YFdxAZ0ZPnaEMu');
 
 -- --------------------------------------------------------
 

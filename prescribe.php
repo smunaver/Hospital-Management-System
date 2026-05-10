@@ -1,5 +1,11 @@
-<!DOCTYPE html>
 <?php
+session_start();
+
+if (!isset($_SESSION['dname'])) {
+    header("Location:index.php");
+    exit();
+}
+
 include('func1.php');
 $pid='';
 $ID='';
@@ -46,6 +52,8 @@ if(isset($_POST['prescribe']) && isset($_POST['pid']) && isset($_POST['ID']) && 
 
 ?>
 
+
+<!DOCTYPE html>
 <html lang="en">
   <head>
 
@@ -66,7 +74,7 @@ if(isset($_POST['prescribe']) && isset($_POST['pid']) && isset($_POST['ID']) && 
     
     <link href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans&display=swap" rel="stylesheet">
       <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
-  <a class="navbar-brand" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Global Hospital </a>
+  <a class="navbar-brand" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Inspireit IT Solutions HMS </a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>

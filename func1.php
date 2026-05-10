@@ -1,22 +1,25 @@
 <?php
-session_start();
-$con=mysqli_connect("localhost","root","","myhmsdb");
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once 'config.php';
 if(isset($_POST['docsub1'])){
 	$dname=$_POST['username3'];
 	$dpass=$_POST['password3'];
-	$query="select * from doctb where username='$dname' and password='$dpass';";
+	$query="select * from doctb where username='$dname';";
 	$result=mysqli_query($con,$query);
 	if(mysqli_num_rows($result)==1)
 	{
-    while($row=mysqli_fetch_array($result,MYSQLI_ASSOC)){
-    
-		      $_SESSION['dname']=$row['username'];
-      
-    }
+    $row=mysqli_fetch_array($result,MYSQLI_ASSOC);
+    if(password_verify($dpass, $row['password'])){
+      $_SESSION['dname']=$row['username'];
 		header("Location:doctor-panel.php");
+    } else {
+    echo("<script>alert('Invalid Username or Password. Try Again!');
+          window.location.href = 'index.php';</script>");
+    }
 	}
 	else{
-    // header("Location:error2.php");
     echo("<script>alert('Invalid Username or Password. Try Again!');
           window.location.href = 'index.php';</script>");
   }
@@ -71,7 +74,7 @@ function display_admin_panel(){
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
       <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
-  <a class="navbar-brand" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Global Hospital</a>
+  <a class="navbar-brand" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Inspireit IT Solutions HMS</a>
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>

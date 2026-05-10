@@ -1,10 +1,26 @@
 <?php
-session_start();
-$con=mysqli_connect("localhost","root","","myhmsdb");
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once 'config.php';
 if(isset($_POST['search_submit'])){
   $contact=$_POST['contact'];
-  $docname = $_SESSION['dname'];
- $query="select * from appointmenttb where contact='$contact' and doctor='$docname';";
+
+  // Determine which appointments to show based on role
+  if (isset($_SESSION['dname'])) {
+    // Doctor: only show their own appointments
+    $docname = $_SESSION['dname'];
+    $query="select * from appointmenttb where contact='$contact' and doctor='$docname';";
+  } elseif (isset($_SESSION['pid'])) {
+    // Patient: only show their own appointments
+    $pid = $_SESSION['pid'];
+    $query="select * from appointmenttb where contact='$contact' and pid='$pid';";
+  } elseif (isset($_SESSION['username'])) {
+    // Admin/Receptionist: show all matching appointments
+    $query="select * from appointmenttb where contact='$contact';";
+  } else {
+    $query="select * from appointmenttb where contact='$contact';";
+  }
  $result=mysqli_query($con,$query);
  echo '<!DOCTYPE html>
 <html lang="en">
@@ -32,7 +48,9 @@ if(isset($_POST['search_submit'])){
   </thead>
   <tbody>
   ';
+  $found = false;
   while($row=mysqli_fetch_array($result)){
+    $found = true;
     $fname=$row['fname'];
     $lname=$row['lname'];
     $email=$row['email'];
@@ -48,8 +66,19 @@ if(isset($_POST['search_submit'])){
       <td>'.$apptime.'</td>
     </tr>';
   }
+  if (!$found) {
+    echo '<tr><td colspan="6"><center>No entries found! Please enter valid details.</center></td></tr>';
+  }
 echo '</tbody></table></div> 
-<div><a href="doctor-panel.php" class="btn btn-light">Go Back</a></div>
+<div><a href="';
+if (isset($_SESSION['dname'])) {
+  echo 'doctor-panel.php';
+} elseif (isset($_SESSION['pid'])) {
+  echo 'admin-panel.php';
+} else {
+  echo 'admin-panel1.php';
+}
+echo '" class="btn btn-light">Go Back</a></div>
 <!-- Optional JavaScript -->
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
@@ -58,5 +87,4 @@ echo '</tbody></table></div>
   </body>
 </html>';
 }
-
 ?>
